@@ -1,0 +1,1276 @@
+/* --------------------------------------------------------------------------
+   Jingling Zhang — static academic website
+   Type, colours and proportions follow the original Wix site.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Varela Round";
+  src: url("../fonts/varela-round.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans SemiBold";
+  src: url("../fonts/worksans-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Avenir Light";
+  src: url("../fonts/avenir-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura Light";
+  src: url("../fonts/futura-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --publication-card: #dedede;
+  --project-background: #e3e3e3;
+  --project-card: #ffffff;
+  --accent: #c74300;
+  --envelope: #074151;
+  --hero-rule: #282626;
+  --body-font: "Avenir Light", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Work Sans SemiBold", "Work Sans", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 14px/1.2 var(--body-font);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Shared desktop grid: a centred 980 px design field. */
+.layout-inner {
+  position: relative;
+  width: 980px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* ------------------------------- Hero ---------------------------------- */
+
+.hero {
+  position: relative;
+  height: 829px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.site-nav {
+  position: absolute;
+  top: 17px;
+  left: 10px;
+  z-index: 5;
+  display: flex;
+  column-gap: 10.75px;
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  border: 2px solid var(--ink);
+  border-radius: 50px;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Futura Light", Futura, "Century Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
+}
+
+.nav-about {
+  width: 95px;
+}
+
+.nav-education {
+  width: 212px;
+}
+
+.nav-publications {
+  width: 131px;
+}
+
+.nav-projects {
+  width: 95px;
+}
+
+.nav-experience {
+  width: 116px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  border-color: var(--accent);
+  border-radius: 20px;
+  background: var(--accent);
+  color: #ffffff;
+  outline: none;
+}
+
+.nav-link:focus-visible,
+.mail-button:focus-visible,
+.hero-bio a:focus-visible,
+.pdf-link:focus-visible,
+.project-body a:focus-visible {
+  outline: 3px solid var(--envelope);
+  outline-offset: 3px;
+}
+
+.portrait {
+  position: absolute;
+  top: 228px;
+  left: 371px;
+  width: 608px;
+  height: 515px;
+  object-fit: cover;
+}
+
+.speech-bubble {
+  position: absolute;
+  top: 181px;
+  left: 17px;
+  z-index: 2;
+  width: 710px;
+  height: 184px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.speech-bubble path {
+  fill: #ffffff;
+  stroke: #000000;
+  stroke-width: 6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-title {
+  position: absolute;
+  top: 200px;
+  left: 17px;
+  z-index: 3;
+  width: 704px;
+  height: 111px;
+  margin: 0;
+  color: #000000;
+  font-family: "Varela Round", Arial, sans-serif;
+  font-size: 39px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hero-bio {
+  position: absolute;
+  top: 454px;
+  left: 17px;
+  z-index: 3;
+  width: 581px;
+  margin: 0;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.hero-bio a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.16s ease;
+}
+
+.hero-bio a:hover {
+  color: var(--accent);
+}
+
+.contact {
+  position: absolute;
+  top: 714px;
+  left: 17px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.mail-button {
+  display: inline-flex;
+  flex: 0 0 31px;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 200px;
+  background: #dedede;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.mail-button svg {
+  display: block;
+  width: 31px;
+  height: 31px;
+  fill: var(--envelope);
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.mail-button:hover {
+  background: #d3d3d3;
+}
+
+.mail-button:hover svg {
+  width: 29px;
+  height: 29px;
+}
+
+.email {
+  display: inline-block;
+  width: 325px;
+  margin-left: 1px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.email:hover {
+  color: var(--accent);
+}
+
+.hero-line {
+  position: absolute;
+  z-index: 4;
+  background: var(--hero-rule);
+  pointer-events: none;
+}
+
+.hero-line-primary {
+  top: 788px;
+  left: 515px;
+  width: 464px;
+  height: 6px;
+}
+
+.hero-line-secondary {
+  top: 817px;
+  left: 372px;
+  width: 608px;
+  height: 10px;
+}
+
+/* --------------------------- Publications ------------------------------- */
+
+.publications {
+  position: relative;
+  height: 2353px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.section-title {
+  margin: 0;
+  color: #000000;
+  font-family: var(--heading-font);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pubs-title,
+.other-title,
+.projects-title,
+.experience-title {
+  position: absolute;
+}
+
+.pubs-title {
+  top: 34px;
+  left: 11px;
+}
+
+.other-title {
+  top: 1824px;
+  left: 11px;
+}
+
+.pub-card {
+  position: absolute;
+  left: 11px;
+  display: block;
+  width: 957px;
+  color: #000000;
+  background: var(--publication-card);
+  border-radius: 30px;
+}
+
+.pub-ubicomp {
+  top: 105px;
+  height: 361px;
+  --left-line: 291px;
+  --right-line: 291px;
+}
+
+.pub-ichec {
+  top: 481px;
+  height: 327px;
+  --left-line: 326px;
+  --right-line: 326px;
+}
+
+.pub-vinci {
+  top: 821px;
+  height: 299px;
+  --left-line: 262px;
+  --right-line: 268px;
+}
+
+.pub-mm {
+  top: 1126px;
+  height: 367px;
+  --left-line: 331px;
+  --right-line: 340px;
+}
+
+.pub-assets {
+  top: 1502px;
+  height: 309px;
+  --left-line: 309px;
+  --right-line: 309px;
+}
+
+.vline {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+.vline-left {
+  left: 95px;
+  height: var(--left-line);
+}
+
+.vline-right {
+  left: 532px;
+  height: var(--right-line);
+}
+
+.venue-tag {
+  position: absolute;
+  width: 106px;
+  height: 67px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.venue-tag span {
+  display: block;
+}
+
+.pub-ubicomp .venue-tag {
+  top: 129px;
+  left: -8px;
+}
+
+.pub-ichec .venue-tag {
+  top: 129px;
+  left: 8px;
+  width: 81px;
+}
+
+.pub-vinci .venue-tag {
+  top: 82px;
+  left: 7px;
+  width: 81px;
+}
+
+.pub-mm .venue-tag {
+  top: 119px;
+  left: 8px;
+  width: 81px;
+}
+
+.pub-assets .venue-tag {
+  top: 137px;
+  left: 8px;
+  width: 81px;
+}
+
+.pub-shot {
+  position: absolute;
+  height: auto;
+}
+
+.pub-ubicomp-shot-one {
+  top: 28px;
+  left: 110px;
+  width: 413px;
+  height: 149px;
+}
+
+.pub-ubicomp-shot-two {
+  top: 186px;
+  left: 109px;
+  width: 413px;
+  height: 85px;
+}
+
+.pub-ichec-shot-one {
+  top: 19px;
+  left: 107px;
+  width: 413px;
+  height: 175px;
+}
+
+.pub-ichec-shot-two {
+  top: 203px;
+  left: 108px;
+  width: 413px;
+  height: 103px;
+}
+
+.pub-vinci .pub-shot {
+  top: 30px;
+  left: 107px;
+  width: 419px;
+  height: 190px;
+}
+
+.pub-mm .pub-shot {
+  top: 27px;
+  left: 108px;
+  width: 413px;
+  height: 250px;
+}
+
+.pub-assets .pub-shot {
+  top: 60px;
+  left: 107px;
+  width: 413px;
+  height: 221px;
+}
+
+.pub-copy {
+  position: absolute;
+  top: 4px;
+  left: 548px;
+  width: 391px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.pub-assets .pub-copy {
+  top: 8px;
+}
+
+.pub-copy h3,
+.pub-copy p {
+  margin: 0;
+}
+
+.pub-copy h3 {
+  font-family: var(--body-font);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pub-ubicomp .pub-title {
+  line-height: 30.4px;
+  margin-bottom: 14px;
+}
+
+.pub-copy strong {
+  font-weight: 700;
+}
+
+.pdf-link {
+  color: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.16s ease;
+}
+
+.pdf-link:hover {
+  color: var(--accent);
+}
+
+.other-pubs {
+  position: absolute;
+  top: 1888px;
+  left: 11px;
+  width: 957px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.other-pubs p {
+  margin: 0;
+}
+
+.other-pubs strong {
+  font-weight: 700;
+}
+
+.other-pubs .author-large {
+  font-size: 19px;
+}
+
+/* ------------------------------ Projects -------------------------------- */
+
+.projects {
+  position: relative;
+  height: 2023px;
+  overflow: hidden;
+  background: var(--project-background);
+}
+
+.projects-title {
+  top: 23px;
+  left: 11px;
+}
+
+.project-card {
+  position: absolute;
+  left: 11px;
+  display: block;
+  width: 957px;
+  color: #000000;
+  background: var(--project-card);
+  border-radius: 30px;
+}
+
+.project-card.dragon {
+  top: 91px;
+  height: 492px;
+}
+
+.project-card.metaverse {
+  top: 598px;
+  height: 501px;
+}
+
+.project-card.ripples {
+  top: 1118px;
+  height: 561px;
+}
+
+.project-card.mural {
+  top: 1696px;
+  left: 13px;
+  height: 302px;
+}
+
+.project-copy {
+  position: absolute;
+  top: 6px;
+  left: 11px;
+  width: 651px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-weight: 400;
+}
+
+.project-heading {
+  margin: 0 0 0 11.5px;
+  padding: 0;
+  font-family: var(--body-font);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: disc outside;
+}
+
+.project-heading li {
+  margin-left: 29.9px;
+}
+
+.project-heading p {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.project-name {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.project-card.mural .project-name {
+  font-size: 22px;
+}
+
+.project-year {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.project-body {
+  margin: 0 0 0 80px;
+  font-family: var(--body-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+.project-body strong {
+  font-weight: 700;
+}
+
+.project-body .emphasis {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.project-body a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.16s ease;
+}
+
+.project-body a:hover {
+  color: var(--accent);
+}
+
+.project-shot {
+  position: absolute;
+  height: auto;
+}
+
+.dragon .shot-one {
+  top: 84px;
+  left: 673px;
+  width: 265px;
+  height: 148px;
+}
+
+.dragon .shot-two {
+  top: 245px;
+  left: 674px;
+  width: 265px;
+  height: 175px;
+}
+
+.metaverse .shot-one {
+  top: 26px;
+  left: 674px;
+  width: 244px;
+  height: 227px;
+}
+
+.metaverse .shot-two {
+  top: 268px;
+  left: 674px;
+  width: 244px;
+  height: 161px;
+}
+
+.ripples .shot-one {
+  top: 46px;
+  left: 674px;
+  width: 244px;
+  height: 234px;
+}
+
+.ripples .shot-two {
+  top: 313px;
+  left: 674px;
+  width: 244px;
+  height: 180px;
+}
+
+.mural .project-shot {
+  top: 36px;
+  left: 671px;
+  width: 244px;
+  height: 196px;
+}
+
+/* ----------------------------- Experience ------------------------------- */
+
+.experience {
+  position: relative;
+  height: 471px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.experience-title {
+  top: 46px;
+  left: 13px;
+  width: 346px;
+}
+
+.experience-copy {
+  position: absolute;
+  top: 105px;
+  left: 13px;
+  width: 952px;
+  color: #000000;
+  font-family: var(--body-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.experience-copy p {
+  margin: 0;
+}
+
+.exp-gap {
+  display: block;
+  height: 30px;
+}
+
+.exp-gap-inner {
+  margin-left: 80px !important;
+}
+
+.exp-list {
+  margin: 0 0 0 13px;
+  padding: 0;
+  font-family: var(--body-font);
+  font-size: 26px;
+  line-height: 1.5;
+  list-style: disc outside;
+}
+
+.exp-list li {
+  margin-left: 33.8px;
+}
+
+.exp-list p {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.exp-list strong {
+  font-weight: 700;
+}
+
+.exp-detail {
+  margin-left: 80px !important;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.page-end {
+  height: 40px;
+  background: var(--paper);
+}
+
+/* -------------------------- Mobile and tablet --------------------------- */
+
+@media (max-width: 1019px) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .layout-inner {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .hero {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 58px;
+  }
+
+  .site-nav {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 8px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding-top: 22px;
+  }
+
+  .nav-link {
+    width: auto;
+    height: 34px;
+    padding: 0 19px;
+    font-size: 15px;
+  }
+
+  .portrait,
+  .speech-bubble,
+  .hero-title,
+  .hero-bio,
+  .contact {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: auto;
+  }
+
+  .hero-title {
+    order: 2;
+    width: auto;
+    max-width: 710px;
+    height: auto;
+    margin: 30px auto 0;
+    padding: 24px 22px 25px;
+    border: 3px solid var(--ink);
+    border-radius: 44px;
+    background: #ffffff;
+    font-size: clamp(28px, 6.8vw, 39px);
+    line-height: 1.4;
+  }
+
+  /* The hand-drawn tail is a desktop flourish; the rounded bubble remains on small screens. */
+  .speech-bubble {
+    display: none;
+  }
+
+  .portrait {
+    order: 3;
+    width: min(100%, 608px);
+    height: auto;
+    aspect-ratio: 608 / 515;
+    margin: 22px auto 0;
+    border-radius: 24px;
+    object-fit: cover;
+  }
+
+  .hero-bio {
+    order: 4;
+    width: auto;
+    max-width: 620px;
+    margin: 30px auto 0;
+    font-size: clamp(18px, 4.8vw, 23px);
+    line-height: 1.6;
+  }
+
+  .contact {
+    order: 5;
+    justify-content: center;
+    width: 100%;
+    max-width: 620px;
+    margin: 24px auto 0;
+  }
+
+  .email {
+    width: auto;
+    margin-left: 8px;
+    font-size: clamp(16px, 4.2vw, 20px);
+  }
+
+  .hero-line {
+    display: none;
+  }
+
+  .hero .layout-inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero .site-nav {
+    order: 1;
+  }
+
+  .publications,
+  .projects,
+  .experience {
+    height: auto;
+    overflow: visible;
+    padding-top: 52px;
+    padding-bottom: 54px;
+  }
+
+  .pubs-title,
+  .other-title,
+  .projects-title,
+  .experience-title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 26px;
+    font-size: clamp(32px, 7.8vw, 42px);
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .other-title {
+    margin-top: 46px;
+  }
+
+  .pub-card,
+  .project-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 957px;
+    height: auto;
+    margin: 0 auto 20px;
+    padding: 27px 26px 31px;
+    border-radius: 24px;
+  }
+
+  .pub-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vline {
+    display: none;
+  }
+
+  .venue-tag,
+  .pub-ubicomp .venue-tag,
+  .pub-ichec .venue-tag,
+  .pub-vinci .venue-tag,
+  .pub-mm .venue-tag,
+  .pub-assets .venue-tag {
+    position: static;
+    display: flex;
+    gap: 0.35em;
+    width: auto;
+    height: auto;
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .pub-shot,
+  .pub-ubicomp-shot-one,
+  .pub-ubicomp-shot-two,
+  .pub-ichec-shot-one,
+  .pub-ichec-shot-two,
+  .pub-vinci .pub-shot,
+  .pub-mm .pub-shot,
+  .pub-assets .pub-shot {
+    position: static;
+    width: auto;
+    max-width: min(100%, 413px);
+    height: auto;
+    margin: 0 auto 12px;
+    border-radius: 6px;
+  }
+
+  .pub-vinci .pub-shot {
+    max-width: min(100%, 419px);
+  }
+
+  .pub-copy,
+  .pub-assets .pub-copy {
+    position: static;
+    order: 5;
+    width: auto;
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .pub-copy h3 {
+    margin-bottom: 13px;
+    font-size: clamp(22px, 5.2vw, 26px);
+    line-height: 1.35;
+  }
+
+  .pub-ubicomp .pub-title {
+    line-height: 1.22;
+  }
+
+  .pub-copy p + p {
+    margin-top: 3px;
+  }
+
+  .other-pubs {
+    position: static;
+    width: auto;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .other-pubs p + p {
+    margin-top: 0;
+  }
+
+  .other-pubs .blank-line {
+    height: 0.9em;
+    overflow: hidden;
+  }
+
+  .project-card {
+    padding: 28px 26px 30px;
+  }
+
+  .project-copy {
+    position: static;
+    width: auto;
+  }
+
+  .project-heading {
+    margin-left: 5px;
+  }
+
+  .project-heading li {
+    margin-left: 25px;
+  }
+
+  .project-heading p {
+    line-height: 1.45;
+  }
+
+  .project-name {
+    font-size: clamp(23px, 5vw, 26px);
+  }
+
+  .project-card.mural .project-name {
+    font-size: 22px;
+  }
+
+  .project-body {
+    margin: 10px 0 0;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .project-body .emphasis {
+    font-size: 20px;
+  }
+
+  .project-shot,
+  .dragon .shot-one,
+  .dragon .shot-two,
+  .metaverse .shot-one,
+  .metaverse .shot-two,
+  .ripples .shot-one,
+  .ripples .shot-two,
+  .mural .project-shot {
+    position: static;
+    width: auto;
+    max-width: min(100%, 420px);
+    height: auto;
+    margin: 20px auto 0;
+    border-radius: 10px;
+  }
+
+  .experience-title {
+    width: auto;
+  }
+
+  .experience-copy {
+    position: static;
+    width: auto;
+    font-size: 19px;
+    line-height: 1.65;
+  }
+
+  .exp-gap {
+    display: none;
+  }
+
+  .exp-list {
+    margin: 0 0 4px 4px;
+    font-size: clamp(23px, 5.5vw, 26px);
+  }
+
+  .exp-list li {
+    margin-left: 27px;
+  }
+
+  .exp-list p {
+    font-size: inherit;
+    line-height: 1.5;
+  }
+
+  .exp-detail {
+    margin-left: 46px !important;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .exp-detail + .exp-list {
+    margin-top: 28px;
+  }
+
+  .page-end {
+    height: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .layout-inner {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .site-nav {
+    gap: 8px 6px;
+    padding-top: 16px;
+  }
+
+  .nav-link {
+    height: 30px;
+    padding: 0 13px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero {
+    padding-bottom: 46px;
+  }
+
+  .hero-title {
+    margin-top: 24px;
+    padding: 19px 15px 20px;
+    border-radius: 32px;
+  }
+
+  .portrait {
+    margin-top: 18px;
+    border-radius: 18px;
+  }
+
+  .hero-bio {
+    margin-top: 25px;
+  }
+
+  .publications,
+  .projects,
+  .experience {
+    padding-top: 42px;
+    padding-bottom: 44px;
+  }
+
+  .pub-card,
+  .project-card {
+    padding: 23px 19px 27px;
+    border-radius: 20px;
+  }
+
+  .project-card {
+    padding-bottom: 26px;
+  }
+
+  .project-body {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .project-body .emphasis {
+    font-size: 19px;
+  }
+
+  .experience-copy {
+    font-size: 18px;
+  }
+
+  .exp-detail {
+    margin-left: 30px !important;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
