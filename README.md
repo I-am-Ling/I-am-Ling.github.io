@@ -1,5 +1,9 @@
 # Jingling Zhang
 
+Personal academic website of Jingling Zhang, a PhD student in Computational Media and Arts at HKUST (Guangzhou). The site presents research, publications, projects, and experience.
+
+Live site: https://i-am-ling.github.io/
+
 ```text
 .
 ├── index.html
